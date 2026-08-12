@@ -1,32 +1,38 @@
 import { useEffect } from "react";
 
-const pathways = [
+const bookingUrl =
+  import.meta.env.VITE_BREELY_BOOKING_URL?.trim() || "https://www.breely.com/";
+
+const services = [
   {
     step: "01",
-    title: "Restore",
-    copy: "Reconnect with breath, pelvic floor, and deep core before intensity enters the room.",
-    meta: "Weeks 0–6+",
+    title: "Pelvic floor",
+    copy: "Learn how to relax, lift, and strengthen the muscles that support your bladder, bowel, uterus, and pelvis.",
+    meta: "Control + support",
+    icon: "◌",
   },
   {
     step: "02",
-    title: "Rebuild",
-    copy: "Layer in stability and whole-body strength with progressions that respect your recovery.",
-    meta: "When cleared",
+    title: "Core + abs",
+    copy: "Reconnect your breath with the deep abdominal muscles and build strength without pressure, pain, or doming.",
+    meta: "Connection + control",
+    icon: "⊕",
   },
   {
     step: "03",
-    title: "Return",
-    copy: "Move toward the activities you miss with confidence, capacity, and fewer question marks.",
-    meta: "At your pace",
+    title: "Full-body strength",
+    copy: "Progress into practical strength for lifting, carrying, walking, training, and feeling capable in daily life.",
+    meta: "Confidence + capacity",
+    icon: "↗",
   },
 ];
 
 const week = [
-  { day: "MON", type: "Core", minutes: "12 min", tone: "blue" },
+  { day: "MON", type: "Pelvic floor", minutes: "10 min", tone: "blue" },
   { day: "TUE", type: "Walk", minutes: "20 min", tone: "mint" },
-  { day: "WED", type: "Reset", minutes: "8 min", tone: "soft" },
+  { day: "WED", type: "Deep core", minutes: "8 min", tone: "soft" },
   { day: "THU", type: "Strength", minutes: "18 min", tone: "blue" },
-  { day: "FRI", type: "Rest", minutes: "No guilt", tone: "white" },
+  { day: "FRI", type: "Rest", minutes: "Recovery", tone: "white" },
 ];
 
 function MedicalMark({ inverse = false }: { inverse?: boolean }) {
@@ -40,6 +46,14 @@ function MedicalMark({ inverse = false }: { inverse?: boolean }) {
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
+}
+
+function BookingLink({ className, children }: { className: string; children: React.ReactNode }) {
+  return (
+    <a className={className} href={bookingUrl} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
 }
 
 function App() {
@@ -65,15 +79,15 @@ function App() {
     <>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Shapehaus home">
-          <MedicalMark />
+          <MedicalMark inverse />
           <span>shapehaus</span>
         </a>
         <nav className="nav" aria-label="Primary navigation">
-          <a href="#method">Method</a>
+          <a href="#services">Services</a>
           <a href="#rhythm">Your week</a>
           <a href="#about">About</a>
         </nav>
-        <a className="header-cta" href="#start">Start gently <Arrow /></a>
+        <BookingLink className="header-cta">Book assessment <Arrow /></BookingLink>
       </header>
 
       <main>
@@ -82,69 +96,92 @@ function App() {
           <div className="hero-orbit hero-orbit--right" aria-hidden="true" />
 
           <div className="hero-copy">
-            <p className="eyebrow hero-load hero-load--1"><span /> Ready when you are</p>
+            <p className="eyebrow hero-load hero-load--1"><span /> Postpartum strength, personally guided</p>
             <h1 className="hero-load hero-load--2">
-              Your body deserves<br />
-              <em>this reset.</em>
+              Rebuild from<br />
+              <em>the inside out.</em>
             </h1>
             <p className="hero-intro hero-load hero-load--3">
-              A clearer, kinder guide to rebuilding strength after childbirth—one useful step at a time.
+              One-to-one support to strengthen your pelvic floor, reconnect your abdominal muscles, and return to movement with confidence after childbirth.
             </p>
             <div className="hero-actions hero-load hero-load--4">
-              <a className="button button--white" href="#method">Explore your path <Arrow /></a>
-              <a className="text-link" href="#rhythm">See a sample week <span aria-hidden="true">↓</span></a>
+              <BookingLink className="button button--white">Book an assessment <Arrow /></BookingLink>
+              <a className="text-link" href="#services">Explore services <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
-          <aside className="hero-card hero-load hero-load--4" aria-label="Recovery snapshot">
+          <aside className="hero-card hero-load hero-load--4" aria-label="Your strength foundations">
             <div className="hero-card__topline">
-              <span>Recovery snapshot</span>
-              <span className="status-dot">Guide 01</span>
+              <span>Your foundation</span>
+              <span className="status-dot">1:1 care</span>
             </div>
             <div className="recovery-dial">
               <div className="recovery-dial__inner">
                 <strong>3</strong>
-                <span>foundations</span>
+                <span>focus areas</span>
               </div>
             </div>
             <div className="hero-card__legend">
-              <span><i className="dot dot--white" /> Breath</span>
+              <span><i className="dot dot--white" /> Pelvic</span>
               <span><i className="dot dot--sky" /> Core</span>
               <span><i className="dot dot--mint" /> Strength</span>
             </div>
-            <p>Progress isn’t linear. Your plan shouldn’t pretend it is.</p>
+            <p>A personal plan for the body you have today.</p>
           </aside>
 
           <div className="hero-footnote hero-load hero-load--4">
-            <span>Evidence-informed</span><span>Postpartum-specific</span><span>Built for real life</span>
+            <span>Postpartum-specific</span><span>Core-aware</span><span>Progressive strength</span>
           </div>
         </section>
 
         <section className="signal-bar" aria-label="Shapehaus principles">
-          <p>Less pressure. More clarity.</p>
-          <div><span>01</span> Listen</div>
-          <div><span>02</span> Layer</div>
-          <div><span>03</span> Load</div>
+          <p>Strong doesn’t have to mean rushed.</p>
+          <div><span>01</span> Assess</div>
+          <div><span>02</span> Reconnect</div>
+          <div><span>03</span> Strengthen</div>
         </section>
 
-        <section className="section method" id="method">
+        <section className="image-story" aria-label="Personal postpartum support">
+          <figure className="image-story__main" data-reveal>
+            <img
+              src="https://images.unsplash.com/photo-1758599879133-e1f34aeccf63?auto=format&fit=crop&fm=jpg&q=82&w=1600"
+              alt="Woman practising a gentle floor-based movement on a yoga mat"
+            />
+            <figcaption><span>01</span> Move with control</figcaption>
+          </figure>
+          <div className="image-story__copy" data-reveal>
+            <p className="kicker">Care that fits real life</p>
+            <h2>Feel supported.<br /><em>Feel like you.</em></h2>
+            <p>Whether you are weeks or years postpartum, we begin with your symptoms, your goals, and your current capacity—not a generic timeline.</p>
+            <div className="image-story__mini">
+              <img
+                src="https://images.unsplash.com/photo-1756982784848-ef068d7313a5?auto=format&fit=crop&fm=jpg&q=82&w=900"
+                alt="Mother resting outside with her baby"
+              />
+              <div><strong>Built around motherhood</strong><span>Short, focused sessions that work with the life you are living.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section method" id="services">
           <div className="section-heading" data-reveal>
-            <p className="kicker">The Shapehaus method</p>
-            <h2>Strength starts with<br /><em>what you feel.</em></h2>
-            <p>Three phases. No rigid timeline. Just a practical way to understand where you are and what comes next.</p>
+            <p className="kicker">Shapehaus services</p>
+            <h2>The muscles that support<br /><em>everything else.</em></h2>
+            <p>Focused coaching for pelvic-floor function, abdominal reconnection, and whole-body strength after pregnancy and birth.</p>
           </div>
 
           <div className="pathway-grid">
-            {pathways.map((item, index) => (
+            {services.map((item, index) => (
               <article className="pathway-card" data-reveal style={{ "--delay": `${index * 100}ms` } as React.CSSProperties} key={item.step}>
                 <div className="pathway-card__head">
                   <span>{item.step}</span>
-                  <span className="pathway-icon" aria-hidden="true">{index === 0 ? "◌" : index === 1 ? "⊕" : "↗"}</span>
+                  <span className="pathway-icon" aria-hidden="true">{item.icon}</span>
                 </div>
                 <div>
                   <p className="pathway-card__meta">{item.meta}</p>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
+                  <BookingLink className="card-link">Book this service <Arrow /></BookingLink>
                 </div>
               </article>
             ))}
@@ -153,32 +190,32 @@ function App() {
 
         <section className="section facts" id="about">
           <div className="facts-copy" data-reveal>
-            <p className="kicker kicker--light">Start with the signal</p>
+            <p className="kicker kicker--light">Start with an assessment</p>
             <h2>Your body is giving you data.<br /><em>We help you read it.</em></h2>
-            <p>Recovery can be quiet, uneven, and deeply individual. Shapehaus turns the noise into a few useful signals—without turning your body into a problem to solve.</p>
-            <a className="button button--outline" href="#start">Know your next step <Arrow /></a>
+            <p>Pelvic-floor and abdominal strengthening is not one-size-fits-all. We look at breath, pressure, symptoms, movement, and everyday demands before progressing your plan.</p>
+            <BookingLink className="button button--outline">Schedule on Breely <Arrow /></BookingLink>
           </div>
           <div className="facts-grid" data-reveal>
-            <article><strong>01</strong><span>Pressure</span><p>Heaviness, leaking, or bulging are cues to pause and adjust.</p></article>
-            <article><strong>02</strong><span>Breath</span><p>Exhale with effort to coordinate your core—not to brace harder.</p></article>
-            <article><strong>03</strong><span>Energy</span><p>Your capacity today matters more than the plan you wrote yesterday.</p></article>
-            <article className="facts-note"><MedicalMark inverse /><p>Symptoms deserve qualified care, not guesswork.</p></article>
+            <article><strong>01</strong><span>Pelvic floor</span><p>Build lift, endurance, relaxation, and better coordination—not just harder squeezing.</p></article>
+            <article><strong>02</strong><span>Deep core</span><p>Coordinate breath and abdominal tension while managing pressure and doming.</p></article>
+            <article><strong>03</strong><span>Daily strength</span><p>Prepare for carrying, lifting, walking, work, and the activities you miss.</p></article>
+            <article className="facts-note"><MedicalMark inverse /><p>Pain, heaviness, leaking, or bulging deserve individual care.</p></article>
           </div>
         </section>
 
         <section className="section rhythm" id="rhythm">
           <div className="section-heading section-heading--split" data-reveal>
             <div>
-              <p className="kicker">A kinder weekly rhythm</p>
-              <h2>Small sessions.<br /><em>Real momentum.</em></h2>
+              <p className="kicker">A realistic weekly rhythm</p>
+              <h2>Focused sessions.<br /><em>Real progress.</em></h2>
             </div>
-            <p>A sample week that bends around feeds, naps, work, and the life actually happening around you.</p>
+            <p>A sample week that builds pelvic-floor and core strength while leaving space for feeding, work, sleep, and recovery.</p>
           </div>
 
           <div className="week-board" data-reveal>
             <div className="week-board__label">
-              <span>Week 04</span>
-              <span>47 min total</span>
+              <span>Sample week</span>
+              <span>56 min total</span>
             </div>
             <div className="week-grid">
               {week.map((item) => (
@@ -189,25 +226,26 @@ function App() {
                 </article>
               ))}
             </div>
-            <p className="week-board__note"><span aria-hidden="true">+</span> Rest is part of the programme, not a break from it.</p>
+            <p className="week-board__note"><span aria-hidden="true">+</span> Your plan is adapted to symptoms, healing, and current capacity.</p>
           </div>
         </section>
 
         <section className="final-cta" id="start">
           <div className="final-cta__mark"><MedicalMark inverse /></div>
-          <p className="eyebrow"><span /> Your pace is the plan</p>
-          <h2>Meet your body<br /><em>where it is.</em></h2>
-          <p>Begin with the foundation guide—a calm ten-minute check-in for breath, core, and comfort.</p>
-          <a className="button button--white" href="mailto:hello@shapehaus.co">Start with the foundation <Arrow /></a>
+          <p className="eyebrow"><span /> Your next step, made simple</p>
+          <h2>Start with a<br /><em>personal assessment.</em></h2>
+          <p>Choose a time through Breely and let’s create a focused plan for your pelvic floor, abdominal muscles, and return to strength.</p>
+          <BookingLink className="button button--white">Book on Breely <Arrow /></BookingLink>
         </section>
       </main>
 
       <footer>
         <a className="brand brand--footer" href="#top"><MedicalMark /><span>shapehaus</span></a>
-        <p>Postpartum strength, without the pressure.</p>
-        <div><a href="#method">Method</a><a href="#about">Safety</a><a href="mailto:hello@shapehaus.co">Contact</a></div>
-        <small>Educational only. Shapehaus does not replace advice from your doctor or pelvic health physiotherapist.</small>
+        <p>Pelvic floor. Core. Confidence.</p>
+        <div><a href="#services">Services</a><a href="#about">Safety</a><BookingLink className="footer-booking">Book</BookingLink></div>
+        <small>Educational fitness support only. Shapehaus does not replace assessment or advice from your doctor or pelvic-health physiotherapist.</small>
         <span className="footer-year">© 2026 Shapehaus</span>
+        <small className="photo-credit">Photography: Vitaly Gariev and Seljan Salimova via Unsplash.</small>
       </footer>
     </>
   );
