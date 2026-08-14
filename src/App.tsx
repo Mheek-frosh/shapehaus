@@ -39,7 +39,7 @@ function MedicalMark({ inverse = false }: { inverse?: boolean }) {
   return (
     <span className={`medical-mark${inverse ? " medical-mark--inverse" : ""}`} aria-hidden="true">
       <span className="medical-mark__cross" />
-      <span className="medical-mark__staff">⚕</span>
+      <span className="medical-mark__caduceus" />
     </span>
   );
 }
@@ -110,24 +110,16 @@ function App() {
             </div>
           </div>
 
-          <aside className="hero-card hero-load hero-load--4" aria-label="Your strength foundations">
-            <div className="hero-card__topline">
-              <span>Your foundation</span>
-              <span className="status-dot">1:1 care</span>
+          <figure className="hero-portrait hero-load hero-load--4">
+            <img
+              src="https://images.unsplash.com/photo-1758599879133-e1f34aeccf63?auto=format&fit=crop&fm=jpg&q=86&w=1500"
+              alt="Woman practising a controlled floor-based movement"
+            />
+            <figcaption><span>Movement, reintroduced</span><span>01 / 03</span></figcaption>
+            <div className="hero-portrait__seal" aria-label="Three focus areas: pelvic floor, core and strength">
+              <strong>03</strong><span>Pelvic<br />Core<br />Strength</span>
             </div>
-            <div className="recovery-dial">
-              <div className="recovery-dial__inner">
-                <strong>3</strong>
-                <span>focus areas</span>
-              </div>
-            </div>
-            <div className="hero-card__legend">
-              <span><i className="dot dot--white" /> Pelvic</span>
-              <span><i className="dot dot--sky" /> Core</span>
-              <span><i className="dot dot--mint" /> Strength</span>
-            </div>
-            <p>A personal plan for the body you have today.</p>
-          </aside>
+          </figure>
 
           <div className="hero-footnote hero-load hero-load--4">
             <span>Postpartum-specific</span><span>Core-aware</span><span>Progressive strength</span>
@@ -141,30 +133,30 @@ function App() {
           <div><span>03</span> Strengthen</div>
         </section>
 
-        <section className="image-story" aria-label="Personal postpartum support">
-          <figure className="image-story__main" data-reveal>
-            <img
-              src="https://images.unsplash.com/photo-1758599879133-e1f34aeccf63?auto=format&fit=crop&fm=jpg&q=82&w=1600"
-              alt="Woman practising a gentle floor-based movement on a yoga mat"
-            />
-            <figcaption><span>01</span> Move with control</figcaption>
-          </figure>
-          <div className="image-story__copy" data-reveal>
+        <section className="manifesto" aria-label="Personal postpartum support">
+          <div className="manifesto__rail" data-reveal><span>Our approach</span><span>01 — 03</span></div>
+          <div className="manifesto__statement" data-reveal>
             <p className="kicker">Care that fits real life</p>
-            <h2>Feel supported.<br /><em>Feel like you.</em></h2>
-            <p>Whether you are weeks or years postpartum, we begin with your symptoms, your goals, and your current capacity—not a generic timeline.</p>
-            <div className="image-story__mini">
+            <h2>Recovery is not a deadline.<br /><em>It is a conversation.</em></h2>
+          </div>
+          <div className="manifesto__detail" data-reveal>
+            <figure>
               <img
-                src="https://images.unsplash.com/photo-1756982784848-ef068d7313a5?auto=format&fit=crop&fm=jpg&q=82&w=900"
-                alt="Mother resting outside with her baby"
+                src="https://images.unsplash.com/photo-1756982784848-ef068d7313a5?auto=format&fit=crop&fm=jpg&q=84&w=1000"
+                alt="Mother resting outdoors with her baby"
               />
-              <div><strong>Built around motherhood</strong><span>Short, focused sessions that work with the life you are living.</span></div>
+              <figcaption>Built around motherhood, not separate from it.</figcaption>
+            </figure>
+            <div>
+              <p>Whether you are weeks or years postpartum, we begin with your symptoms, your goals, and your current capacity—not a generic timeline.</p>
+              <BookingLink className="editorial-link">How we begin <Arrow /></BookingLink>
             </div>
           </div>
         </section>
 
         <section className="section method" id="services">
-          <div className="section-heading" data-reveal>
+          <div className="section-heading section-heading--indexed" data-reveal>
+            <span className="section-index">02 / Services</span>
             <p className="kicker">Shapehaus services</p>
             <h2>The muscles that support<br /><em>everything else.</em></h2>
             <p>Focused coaching for pelvic-floor function, abdominal reconnection, and whole-body strength after pregnancy and birth.</p>
@@ -173,16 +165,16 @@ function App() {
           <div className="pathway-grid">
             {services.map((item, index) => (
               <article className="pathway-card" data-reveal style={{ "--delay": `${index * 100}ms` } as React.CSSProperties} key={item.step}>
-                <div className="pathway-card__head">
-                  <span>{item.step}</span>
-                  <span className="pathway-icon" aria-hidden="true">{item.icon}</span>
-                </div>
-                <div>
+                <div className="pathway-card__head"><span>{item.step}</span></div>
+                <div className="pathway-card__title">
                   <p className="pathway-card__meta">{item.meta}</p>
                   <h3>{item.title}</h3>
+                </div>
+                <div className="pathway-card__body">
                   <p>{item.copy}</p>
                   <BookingLink className="card-link">Book this service <Arrow /></BookingLink>
                 </div>
+                <span className="pathway-icon" aria-hidden="true">{item.icon}</span>
               </article>
             ))}
           </div>
@@ -190,6 +182,7 @@ function App() {
 
         <section className="section facts" id="about">
           <div className="facts-copy" data-reveal>
+            <span className="section-index section-index--light">03 / Assessment</span>
             <p className="kicker kicker--light">Start with an assessment</p>
             <h2>Your body is giving you data.<br /><em>We help you read it.</em></h2>
             <p>Pelvic-floor and abdominal strengthening is not one-size-fits-all. We look at breath, pressure, symptoms, movement, and everyday demands before progressing your plan.</p>
@@ -206,6 +199,7 @@ function App() {
         <section className="section rhythm" id="rhythm">
           <div className="section-heading section-heading--split" data-reveal>
             <div>
+              <span className="section-index">04 / Your week</span>
               <p className="kicker">A realistic weekly rhythm</p>
               <h2>Focused sessions.<br /><em>Real progress.</em></h2>
             </div>
@@ -231,6 +225,7 @@ function App() {
         </section>
 
         <section className="final-cta" id="start">
+          <span className="final-cta__number" aria-hidden="true">05</span>
           <div className="final-cta__mark"><MedicalMark inverse /></div>
           <p className="eyebrow"><span /> Your next step, made simple</p>
           <h2>Start with a<br /><em>personal assessment.</em></h2>
